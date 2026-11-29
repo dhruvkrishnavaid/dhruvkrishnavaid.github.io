@@ -30,7 +30,7 @@ function Index() {
   const isMobile = useIsMobile() || !!reduce;
 
   const scrollToSection = (target: string) => {
-    const element = document.querySelector(target) as HTMLElement | null;
+    const element = document.querySelector<HTMLElement>(target);
 
     if (!element) {
       return;

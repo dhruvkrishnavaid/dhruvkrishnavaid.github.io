@@ -104,6 +104,24 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
+  /* Slim, flush scrollbar: no track gutter, thumb only. */
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(134, 169, 201, 0.35) transparent;
+    scrollbar-gutter: auto;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(134, 169, 201, 0.35);
+    border-radius: 999px;
+  }
   body {
     @apply bg-background text-foreground selection:bg-ice/80 selection:text-ink;
   }
