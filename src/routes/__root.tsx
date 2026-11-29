@@ -7,38 +7,67 @@ import NotFoundComponent from "@/components/NotFoundComponent";
 
 import "../styles.css";
 
+const SITE_URL = "https://dhruvkrishnavaid.github.io";
+const TITLE =
+  "Dhruv Krishna Vaid | Freelance full-stack developer for small businesses";
+const DESCRIPTION =
+  "Independent full-stack developer and API architect. I build and look after websites, online booking, automations and backends for small businesses, from audit to monthly care plan.";
+
+const STRUCTURED_DATA = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Dhruv Krishna Vaid",
+  description: DESCRIPTION,
+  url: SITE_URL,
+  image: `${SITE_URL}/images/og-image.png`,
+  email: "dhruvkrishnavaid@gmail.com",
+  areaServed: "Worldwide (remote)",
+  founder: { "@type": "Person", name: "Dhruv Krishna Vaid" },
+  sameAs: [
+    "https://github.com/dhruvkrishnavaid",
+    "https://linkedin.com/in/dhruvkrishnavaid",
+  ],
+});
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Dhruv Krishna Vaid — Full Stack & AI/ML Engineer" },
-      {
-        name: "description",
-        content:
-          "Portfolio of Dhruv Krishna Vaid — Full Stack Developer, AI/ML Engineer, and DevOps Engineer based in Noida, India.",
-      },
-      {
-        property: "og:title",
-        content: "Dhruv Krishna Vaid — Full Stack & AI/ML Engineer",
-      },
-      {
-        property: "og:description",
-        content:
-          "Full Stack, AI/ML, and DevOps engineer. Selected projects, skills, and experience.",
-      },
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { name: "author", content: "Dhruv Krishna Vaid" },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: SITE_URL },
+      { property: "og:site_name", content: "Dhruv Krishna Vaid" },
+      { property: "og:locale", content: "en_IN" },
+      { property: "og:image", content: `${SITE_URL}/images/og-image.png` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
+        content: "Dhruv Krishna Vaid, freelance full-stack developer",
+      },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "msapplication-TileColor", content: "#da532c" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
+      { name: "twitter:image", content: `${SITE_URL}/images/og-image.png` },
+      { name: "msapplication-TileColor", content: "#050a11" },
       {
         name: "msapplication-TileImage",
         content: "/images/mstile-144x144.png",
       },
-      { name: "theme-color", content: "#ffffff" },
+      { name: "theme-color", content: "#050a11" },
       { name: "msapplication-config", content: "/browserconfig.xml" },
     ],
+    scripts: [{ type: "application/ld+json", children: STRUCTURED_DATA }],
     links: [
-      { rel: "icon", href: "/images/favicon.ico", type: "image/x-icon" },
+      { rel: "preload", as: "image", href: "/images/hero-banner.png" },
+      { rel: "canonical", href: `${SITE_URL}/` },
+      { rel: "icon", href: "/images/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/images/favicon.ico", sizes: "48x48" },
       {
         rel: "apple-touch-icon",
         sizes: "180x180",
@@ -66,7 +95,7 @@ export const Route = createRootRoute({
       {
         rel: "mask-icon",
         href: "/images/safari-pinned-tab.svg",
-        color: "#5bbad5",
+        color: "#86a9c9",
       },
     ],
   }),

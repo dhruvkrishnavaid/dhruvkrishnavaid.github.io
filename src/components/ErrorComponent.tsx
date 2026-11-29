@@ -1,9 +1,5 @@
 import { useRouter } from "@tanstack/react-router";
-
-interface ErrorComponentProps {
-  error: Error;
-  reset: () => void;
-}
+import type { ErrorComponentProps } from "@tanstack/react-router";
 
 export default function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);

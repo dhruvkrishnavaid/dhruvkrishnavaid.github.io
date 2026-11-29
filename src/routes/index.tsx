@@ -1,19 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ReactLenis } from "lenis/react";
 import type { LenisRef } from "lenis/react";
-import { AnimatePresence } from "motion/react";
-import { useEffect, useState, useRef } from "react";
+import { AnimatePresence, useReducedMotion } from "motion/react";
 
 import "lenis/dist/lenis.css";
 
-import About from "@/components/About";
-import Experience from "@/components/Experience";
-import Footer from "@/components/Footer";
-import Hero from "@/components/Hero";
-import MobileMenu from "@/components/MobileMenu";
-import Navbar from "@/components/Navbar";
-import Projects from "@/components/Projects";
-import Skills from "@/components/Skills";
+import { useEffect, useState, useRef } from "react";
+
+import Footer from "@/components/layout/Footer";
+import MobileMenu from "@/components/layout/MobileMenu";
+import Navbar from "@/components/layout/Navbar";
+import Background from "@/components/sections/Background";
+import CaseStudies from "@/components/sections/CaseStudies";
+import Experience from "@/components/sections/Experience";
+import Hero from "@/components/sections/Hero";
+import Process from "@/components/sections/Process";
+import Services from "@/components/sections/Services";
+import StackStrip from "@/components/sections/StackStrip";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 export const Route = createFileRoute("/")({
@@ -23,7 +26,8 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const lenisRef = useRef<LenisRef>(null);
-  const isMobile = useIsMobile();
+  const reduce = useReducedMotion();
+  const isMobile = useIsMobile() || !!reduce;
 
   const scrollToSection = (target: string) => {
     const element = document.querySelector(target) as HTMLElement | null;
@@ -74,7 +78,7 @@ function Index() {
   }, [isMobile, menuOpen]);
 
   const content = (
-    <div className="bg-black">
+    <div className="bg-ink">
       <Navbar
         onNavigate={scrollToSection}
         onOpenMenu={() => setMenuOpen(true)}
@@ -87,12 +91,16 @@ function Index() {
           />
         )}
       </AnimatePresence>
-      <Hero />
-      <About />
-      <Projects />
-      <Skills />
-      <Experience />
-      <Footer onNavigate={scrollToSection} />
+      <main>
+        <Hero />
+        <Services />
+        <CaseStudies />
+        <Process />
+        <Experience />
+        <StackStrip />
+        <Background />
+      </main>
+      <Footer />
     </div>
   );
 

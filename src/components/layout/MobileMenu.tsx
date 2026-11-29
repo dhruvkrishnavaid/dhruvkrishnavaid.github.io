@@ -1,9 +1,10 @@
 import { motion } from "motion/react";
 import type { Variants } from "motion/react";
 
-import { NAV_ITEMS } from "#/data/portfolioData";
+import { BOOK_CALL_URL, NAV_ITEMS } from "#/data";
 
-import GlassButton from "./common/GlassButton";
+import GlassButton from "../ui/GlassButton";
+import NameMark from "../ui/NameMark";
 
 interface MobileMenuProps {
   onNavigate: (target: string) => void;
@@ -52,7 +53,7 @@ export default function MobileMenu({ onNavigate, onClose }: MobileMenuProps) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
-      className="fixed inset-0 z-50 flex flex-col bg-black/95 px-6 py-6 backdrop-blur-xl sm:px-10"
+      className="bg-ink/95 fixed inset-0 z-50 flex flex-col px-6 py-6 backdrop-blur-xl sm:px-10"
     >
       <div className="flex items-center justify-between">
         <button
@@ -61,19 +62,15 @@ export default function MobileMenu({ onNavigate, onClose }: MobileMenuProps) {
             onNavigate("#home");
             onClose();
           }}
-          aria-label="Measured home"
+          aria-label="Dhruv Krishna Vaid, back to top"
         >
-          <img
-            src="/images/favicon-transparent.png"
-            alt="Logo"
-            className="h-10 w-auto"
-          />
+          <NameMark className="-my-4 -ml-4 w-52" />
         </button>
 
         <button
           onClick={onClose}
           aria-label="Close menu"
-          className="group relative flex h-11 w-11 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-white/10 bg-white/5 backdrop-blur-md transition-all duration-300 hover:border-white/30 hover:bg-white/10 hover:shadow-[0_0_20px_rgba(255,255,255,0.12)]"
+          className="group border-ice/15 bg-ice/[0.07] hover:border-ice/45 hover:bg-ice/[0.13] relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border backdrop-blur-md transition-all duration-300 hover:shadow-[0_0_20px_rgba(134,169,201,0.2)]"
         >
           <svg
             width="18"
@@ -111,7 +108,7 @@ export default function MobileMenu({ onNavigate, onClose }: MobileMenuProps) {
               onNavigate(item.href);
               onClose();
             }}
-            className="cursor-pointer text-3xl font-medium text-white/90 uppercase transition-colors hover:text-white sm:text-4xl"
+            className="font-display text-text/90 text-5xl transition-colors hover:text-white sm:text-6xl"
           >
             {item.label}
           </motion.button>
@@ -119,11 +116,12 @@ export default function MobileMenu({ onNavigate, onClose }: MobileMenuProps) {
 
         <motion.div variants={itemVariants}>
           <GlassButton
-            href="mailto:dhruvkrishnavaid@gmail.com"
+            href={BOOK_CALL_URL}
+            variant="solid"
             onClick={onClose}
-            className="mt-6 px-6 py-3 text-base font-medium text-white uppercase"
+            className="mt-6 px-7 py-3.5"
           >
-            GET IN TOUCH
+            Book a call
           </GlassButton>
         </motion.div>
       </motion.div>

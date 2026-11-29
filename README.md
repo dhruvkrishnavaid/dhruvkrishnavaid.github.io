@@ -17,17 +17,15 @@ A modern, high-performance developer portfolio built with **TanStack Start**, **
 
 ---
 
-## ✨ Features & Sections
+## ✨ Sections
 
-- **Hero Section**: Interactive HTML5 Canvas spotlight reveal effect tracking cursor motion over dynamic video backgrounds and high-impact typography.
-- **Header & Navigation**: Sticky liquid-glass navigation bar with a responsive animated mobile drawer.
-- **About**: Background overview and statistics highlights.
-- **Projects**: Grid showcase of featured software engineering, hardware, AI/ML, and fintech projects.
-- **Skills & Stack**: Categorized overview of core competencies across Frontend, Backend, AI/ML, Cloud, and DevOps.
-- **Experience & Credentials**: Interactive accordion featuring professional work experience alongside verified certificate credentials with PDF preview links.
-- **Footer**: Integrated contact CTAs, social profiles, and copyright info.
-- **Error & 404 Handling**: Styled fallback components for route errors and missing paths.
-- **SEO & Metadata**: Complete set of Open Graph, Twitter Cards, favicons, web app manifest, and Apple touch icons configured in root head metadata.
+- **Hero**: outcome-led headline, Book a call / Email me CTAs and an animated system diagram with scroll parallax.
+- **Services**: framed as client pain points, each with the fix and what changes.
+- **Selected work**: case studies as Problem, What I built, Result, stacked with sticky scrolling.
+- **How I work**: audit, fixed-scope build, monthly care plan, with a scroll-linked progress line.
+- **Tools** strip, **Background** (experience and certificates) and a contact footer.
+
+All copy lives in `src/data/portfolioData.ts`. Search for `TODO` there to find where real numbers, quotes, education, hackathons and your booking link should go.
 
 ---
 
