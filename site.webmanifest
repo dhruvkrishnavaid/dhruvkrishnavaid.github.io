@@ -1,20 +1,20 @@
 {
-  "name": "",
-  "short_name": "",
+  "name": "Dhruv Krishna Vaid, freelance full-stack developer",
+  "short_name": "Dhruv Krishna Vaid",
   "icons": [
     {
-      "src": "/android-chrome-192x192.png",
+      "src": "/images/android-chrome-192x192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/android-chrome-512x512.png",
+      "src": "/images/android-chrome-512x512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
   ],
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
-  "start_url": "https://dhruvkrishnavaid.github.io/#/home",
+  "theme_color": "#050a11",
+  "background_color": "#050a11",
+  "start_url": "/",
   "display": "standalone"
 }
